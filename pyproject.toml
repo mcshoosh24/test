@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "greenmantle-datascience-template"
+version = "0.1.0"
+description = "Template Repository for GM projects"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "bs4>=0.0.2",
+    "fredpy>=3.2.10",
+    "jupyter>=1.1.1",
+    "matplotlib>=3.10.5",
+    "pandas>=2.3.1",
+    "pyyaml>=6.0.2",
+    "quarto>=0.1.0",
+    "requests>=2.32.4",
+    "statsmodels>=0.14.6",
+]
+
+[tool.setuptools]
+packages = [
+    "greenmantle_datascience_template",
+    "greenmantle_datascience_template.APICalls",
+    "greenmantle_datascience_template.Analysis",
+    "greenmantle_datascience_template.Chartbook",
+    "greenmantle_datascience_template.DataProcessing",
+    "greenmantle_datascience_template.Tools"
+]
+
+[tool.setuptools.package-dir]
+"greenmantle_datascience_template" = "."
+"greenmantle_datascience_template.APICalls" = "APICalls"
+"greenmantle_datascience_template.Analysis" = "Analysis"
+"greenmantle_datascience_template.Chartbook" = "Chartbook"
+"greenmantle_datascience_template.DataProcessing" = "DataProcessing"
+"greenmantle_datascience_template.Tools" = "Tools"
+
+[tool.setuptools.package-data]
+"greenmantle_datascience_template.Tools" = ["assets/**/*"]
+"greenmantle_datascience_template.Chartbook" = ["*.qmd", "*.pdf", "output/**/*", "quarto_compile/**/*"]
+"greenmantle_datascience_template" = ["Data/meta/**/*"]

@@ -1,0 +1,101 @@
+---
+title: "Example Chartbook"
+author: "Greenmantle Macro Team"
+date: today
+format:
+  pdf:
+    documentclass: article
+    geometry: margin=0.5in
+    fontsize: 11pt
+    fig-width: 8
+    fig-height: 6
+    keep-tex: false
+    toc: true
+    toc-depth: 4
+    block-headings: false
+    include-in-header:
+        text: |
+            \usepackage{fancyhdr}
+            \pagestyle{fancy}
+            \fancyhf{}
+            \cfoot{\thepage}
+            \usepackage{titlesec}
+            \titlespacing*{\section}{0pt}{5pt}{5pt}
+            \titlespacing*{\subsection}{0pt}{5pt}{0pt}
+            \titlespacing*{\subsubsection}{0pt}{0pt}{0pt}
+jupyter: python3
+execute:
+  echo: false
+  warning: false
+  freeze: false
+---
+
+```{python}
+#| echo: false
+import logging
+logging.disable(logging.CRITICAL)
+
+import pandas as pd
+from pathlib import Path
+import sys
+from IPython.display import Markdown, Image
+
+try:
+    from greenmantle_datascience_template.Tools import exports #EDIT
+except ImportError:
+    project_root = Path("..").resolve()
+    sys.path.insert(0, str(project_root))
+    from Tools import exports
+
+top5_increases = pd.read_csv(exports.get("top5_ppi_increases.csv"))
+top5_decreases = pd.read_csv(exports.get("top5_ppi_decreases.csv"))
+with open(exports.get("ppi_analysis_period.txt")) as f:
+    analysis_period = f.read().strip()
+```
+
+{{< pagebreak >}}
+
+# Producer Price Index Analysis
+
+## Largest PPI Movements in 2025
+
+### Time Series: Top 5 Biggest Movers
+
+```{python}
+Image(filename=exports.get("top5_ppi_increases_timeseries.png"))
+```
+
+
+{{< pagebreak >}}
+
+## Analysis Tables
+
+### Top 5 PPI Increases
+
+```{python}
+header = "| NAICS | Baseline Value | Latest Value | Percent Change |"
+sep    = "|-------|---------------:|-------------:|---------------:|"
+rows = []
+for _, r in top5_increases.iterrows():
+    rows.append(f"| {r['NAICS']} | {r['baseline_value']:.1f} | {r['latest_value']:.1f} | {r['percent_change']:+.2f}% |")
+Markdown("\n".join([header, sep] + rows))
+```
+
+### Top 5 PPI Decreases
+
+```{python}
+header = "| NAICS | Baseline Value | Latest Value | Percent Change |"
+sep    = "|-------|---------------:|-------------:|---------------:|"
+rows = []
+for _, r in top5_decreases.iterrows():
+    rows.append(f"| {r['NAICS']} | {r['baseline_value']:.1f} | {r['latest_value']:.1f} | {r['percent_change']:+.2f}% |")
+Markdown("\n".join([header, sep] + rows))
+```
+
+### Summary
+
+*Analysis Period: `{python} analysis_period`*
+
+---
+
+*Report generated using the Greenmantle Data Science Template pipeline system.*
